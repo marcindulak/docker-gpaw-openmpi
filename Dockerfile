@@ -1,6 +1,6 @@
-# Discover the sha by removing the @sha part and running: timeout 5 docker buildx build --pull --no-cache .
+# Discover the sha by removing the @sha part and running: timeout 10 docker buildx build --pull --no-cache .
 # Alternatively find the sha in Dockerhub UI https://github.com/docker/roadmap/issues/262
-FROM fedora:44@sha256:6c75d5bf57cb0fa5aa4b92c6a83c86c791644496d9ac230de7711f5b8ec3b898
+FROM fedora:45@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
 
 # https://docs.docker.com/engine/reference/builder/#automatic-platform-args-in-the-global-scope
 ARG TARGETPLATFORM
@@ -13,8 +13,8 @@ RUN echo uname -m $(uname -m)
 LABEL name="GPAW Openmpi" \
       url="https://wiki.fysik.dtu.dk/gpaw/"
 
-ENV GPAW_VERSION=26.7.0
-ENV FEDORA_RELEASE=1.fc44
+ENV GPAW_VERSION=26.11.0
+ENV FEDORA_RELEASE=1.fc45
 
 RUN set -x \
     && dnf install -y \
